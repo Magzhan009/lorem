@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lorem Ipsum Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        padding: 30px;
+      }
+
+      .container {
+        width: 500px;
+        background: white;
+        padding: 25px;
+        border-radius: 6px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        color: green;
+        margin-bottom: 20px;
+      }
+
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+
+      input[type="range"] {
+        width: 100%;
+      }
+
+      input[type="text"],
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 12px;
+        background: green;
+        color: white;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+      }
+
+      textarea {
+        width: 100%;
+        height: 180px;
+        margin-top: 15px;
+        padding: 10px;
+        border: 2px solid red;
+        resize: none;
+      }
+
+      .value {
+        font-size: 14px;
+        margin-top: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Lorem Ipsum Generator</h2>
+
+      <label>Paragraphs:</label>
+      <input type="range" id="paraRange" min="1" max="10" value="1" />
+      <div class="value" id="paraValue">1</div>
+
+      <label>Words per Paragraph:</label>
+      <input type="range" id="wordRange" min="5" max="50" value="10" />
+      <div class="value" id="wordValue">10</div>
+
+      <label>Tag:</label>
+      <input type="text" id="tagInput" value="p" />
+
+      <label>Include HTML:</label>
+      <select id="htmlSelect">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <button onclick="generate()">Generate Lorem Ipsum</button>
+
+      <textarea id="output"></textarea>
+    </div>
+
+    <script>
+      const loremWords = [
+        "lorem",
+        "ipsum",
+        "dolor",
+        "sit",
+        "amet",
+        "consectetur",
+        "adipiscing",
+        "elit",
+        "sed",
+        "do",
+        "eiusmod",
+        "tempor",
+        "incididunt",
+        "ut",
+        "labore",
+        "et",
+        "dolore",
+        "magna",
+        "aliqua",
+      ];
+
+      const paraRange = document.getElementById("paraRange");
+      const wordRange = document.getElementById("wordRange");
+      const paraValue = document.getElementById("paraValue");
+      const wordValue = document.getElementById("wordValue");
+
+      paraRange.oninput = () => (paraValue.textContent = paraRange.value);
+      wordRange.oninput = () => (wordValue.textContent = wordRange.value);
+
+      function randomWords(count) {
+        let text = [];
+        for (let i = 0; i < count; i++) {
+          text.push(loremWords[Math.floor(Math.random() * loremWords.length)]);
+        }
+        return text.join(" ");
+      }
+
+      function generate() {
+        const paragraphs = paraRange.value;
+        const words = wordRange.value;
+        const tag = tagInput.value || "p";
+        const includeHTML = htmlSelect.value;
+        let result = "";
+
+        for (let i = 0; i < paragraphs; i++) {
+          const sentence = randomWords(words);
+
+          if (includeHTML === "yes") {
+            result += `<${tag}>${sentence}</${tag}>\n\n`;
+          } else {
+            result += sentence + "\n\n";
+          }
+        }
+
+        output.value = result;
+      }
+    </script>
+  </body>
+</html>
